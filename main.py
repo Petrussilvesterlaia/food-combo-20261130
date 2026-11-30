@@ -18,11 +18,18 @@ ENTRY = (
 
 OUTPUT_PATH = Path("/output/entry.txt")
 
+MIN_ENTRY_LENGTH = 1
+MAX_ENTRY_LENGTH = 199
+
 
 def main() -> int:
     text = ENTRY
-    if not (1 <= len(text) <= 199):
-        print(f"entry length {len(text)} out of range 1-199", file=sys.stderr)
+    if not (MIN_ENTRY_LENGTH <= len(text) <= MAX_ENTRY_LENGTH):
+        print(
+            f"entry length {len(text)} out of range "
+            f"{MIN_ENTRY_LENGTH}-{MAX_ENTRY_LENGTH}",
+            file=sys.stderr,
+        )
         return 1
     if "\n" in text or "\r" in text:
         print("entry must be a single line", file=sys.stderr)
